@@ -168,6 +168,15 @@ docstring-code-line-length = "dynamic"
 [tool.hatch.build.targets.wheel]
 include = ["socketsecurity", "LICENSE"]
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "jaraco-context==6.0.2",
+]
+
+[tool.uv.sources]
+jaraco-context = { url = "https://patch.socket.dev/patch/pypi/jaraco-context/6.0.2/816beb34-c0fd-47de-8c0e-e00ea6c1bb91/9d9857d1-701b-4371-b316-8eb0d0bfdfe0/jaraco_context-6.0.2-py3-none-any.whl" }
+
 [dependency-groups]
 dev = [
     "pre-commit>=4.3.0",
