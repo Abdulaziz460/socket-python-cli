@@ -797,14 +797,31 @@ wheels = [
 [[package]]
 name = "jaraco-context"
 version = "6.0.2"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/jaraco-context/6.0.2/816beb34-c0fd-47de-8c0e-e00ea6c1bb91/9d9857d1-701b-4371-b316-8eb0d0bfdfe0/jaraco_context-6.0.2-py3-none-any.whl" }
 dependencies = [
     { name = "backports-tarfile", marker = "python_full_version < '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8d/7d/41acf8e22d791bde812cb6c2c36128bb932ed8ae066bcb5e39cb198e8253/jaraco_context-6.0.2.tar.gz", hash = "sha256:953ae8dddb57b1d791bf72ea1009b32088840a7dd19b9ba16443f62be919ee57", size = 14994, upload-time = "2025-12-24T19:21:35.784Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c7/0c/1e0096ced9c55f9c6c6655446798df74165780375d3f5ab5f33751e087ae/jaraco_context-6.0.2-py3-none-any.whl", hash = "sha256:55fc21af4b4f9ca94aa643b6ee7fe13b1e4c01abf3aeb98ca4ad9c80b741c786", size = 6988, upload-time = "2025-12-24T19:21:34.557Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/jaraco-context/6.0.2/816beb34-c0fd-47de-8c0e-e00ea6c1bb91/9d9857d1-701b-4371-b316-8eb0d0bfdfe0/jaraco_context-6.0.2-py3-none-any.whl", hash = "sha256:392fe34d247b66e5fb5e5d49b92bd5fe8bbcc5a192613ac5b551cf41cf2af587" }]
+[package.metadata]
+requires-dist = [
+    { name = "backports-tarfile", marker = "python_version < \"3.12\"" },
+    { name = "pytest", marker = "extra == \"test\"", specifier = "!=8.1.*,>=6" },
+    { name = "jaraco-test", marker = "extra == \"test\"", specifier = ">=5.6.0" },
+    { name = "portend", marker = "extra == \"test\"" },
+    { name = "sphinx", marker = "extra == \"doc\"", specifier = ">=3.5" },
+    { name = "jaraco-packaging", marker = "extra == \"doc\"", specifier = ">=9.3" },
+    { name = "rst-linker", marker = "extra == \"doc\"", specifier = ">=1.9" },
+    { name = "furo", marker = "extra == \"doc\"" },
+    { name = "sphinx-lint", marker = "extra == \"doc\"" },
+    { name = "jaraco-tidelift", marker = "extra == \"doc\"", specifier = ">=1.4" },
+    { name = "pytest-checkdocs", marker = "extra == \"check\"", specifier = ">=2.4" },
+    { name = "pytest-ruff", marker = "sys_platform != \"cygwin\" and extra == \"check\"", specifier = ">=0.2.1" },
+    { name = "pytest-cov", marker = "extra == \"cover\"" },
+    { name = "pytest-enabler", marker = "extra == \"enabler\"", specifier = ">=3.4" },
+    { name = "pytest-mypy", marker = "extra == \"type\"", specifier = ">=1.0.1" },
+    { name = "mypy", marker = "platform_python_implementation == \"PyPy\" and extra == \"type\"", specifier = "<1.19" },
 ]
+provides-extras = ["test", "doc", "check", "cover", "enabler", "type"]
 
 [[package]]
 name = "jaraco-functools"
@@ -1649,3 +1666,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/e3/02/0f2892c661036d50e
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2e/54/647ade08bf0db230bfea292f893923872fd20be6ac6f53b2b936ba839d75/zipp-3.23.0-py3-none-any.whl", hash = "sha256:071652d6115ed432f5ce1d34c336c0adfd6a884660d1e9712a256d3d3bd4b14e", size = 10276, upload-time = "2025-06-08T17:06:38.034Z" },
 ]
+
+[manifest]
+overrides = [{ name = "jaraco-context", url = "https://patch.socket.dev/patch/pypi/jaraco-context/6.0.2/816beb34-c0fd-47de-8c0e-e00ea6c1bb91/9d9857d1-701b-4371-b316-8eb0d0bfdfe0/jaraco_context-6.0.2-py3-none-any.whl" }]
